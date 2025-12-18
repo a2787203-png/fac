@@ -3,157 +3,195 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Secret App</title>
+<title>12.19 서연이 생일축하 사이트</title>
 
 <style>
   html,body{
     margin:0; padding:0;
     width:100%; height:100%;
-    font-family:-apple-system, BlinkMacSystemFont,
-      "Apple SD Gothic Neo","Nanum Gothic",sans-serif;
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",
+                "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
     background:#000;
   }
 
+  /* ===== 화면 공통 ===== */
   .screen{
     display:none;
     position:fixed;
     inset:0;
     background-size:cover;
     background-position:center;
-    background-repeat:no-repeat;
     display:flex;
     flex-direction:column;
     justify-content:center;
     align-items:center;
+
+    opacity:0;
+    transition:opacity 0.5s ease;
   }
 
-  input[type="password"]{
-    padding:12px 14px;
-    font-size:18px;
-    border-radius:12px;
-    border:none;
-    width:72%;
-    max-width:360px;
+  .screen.show{
+    opacity:1;
+  }
+
+  /* ===== 첫 화면 ===== */
+  .title-wrap{
+    position:relative;
+    margin-bottom:36px;
+    padding:18px 26px;
+    background:rgba(255,255,255,0.75);
+    border-radius:18px;
     text-align:center;
-    background:rgba(255,255,255,0.9);
+    box-shadow:0 8px 24px rgba(0,0,0,0.35);
   }
 
-  .btn{
-    margin-top:14px;
-    padding:12px 22px;
+  .title{
+    font-size:24px;
+    font-weight:600;
+    color:#5b4b8a;
+  }
+
+  .deco-left,.deco-right{
+    position:absolute;
+    font-size:36px;
+  }
+  .deco-left{ top:-18px; left:-18px; }
+  .deco-right{ top:-18px; right:-18px; }
+
+  /* 🔧 가로폭 줄임 */
+  input[type="password"]{
+    margin-top:18px;
+    padding:14px;
     font-size:18px;
-    border-radius:12px;
+    border-radius:8px;
     border:none;
-    cursor:pointer;
-    background:rgba(255,255,255,0.9);
+    width:64%;
+    max-width:340px;
+    text-align:center;
   }
 
-  /* 🍓 딸기 버튼 */
+  .enter-btn{
+    margin-top:20px;
+    width:64%;
+    max-width:340px;
+    padding:16px 0;
+    font-size:20px;
+    font-weight:600;
+    border-radius:4px;
+    border:none;
+    background:#ffffff;
+    color:#5b4b8a;
+    cursor:pointer;
+    box-shadow:0 6px 16px rgba(0,0,0,0.3);
+  }
+
+  .enter-btn:active{
+    transform:scale(0.97);
+  }
+
+  /* ===== 🍓 딸기 버튼 ===== */
   .strawberry-btn{
     position:relative;
-    background:none;
+    width:150px;
+    height:150px;
+    background:url('https://raw.githubusercontent.com/a2787203-png/3-/main/IMG_2285.png')
+      no-repeat center / contain;
     border:none;
-    margin:18px;
     cursor:pointer;
-    transition: transform 0.12s ease;
-  }
-
-  .strawberry-btn:active{
-    transform: scale(0.92);
-  }
-
-  .strawberry-btn img{
-    width:160px;
-    display:block;
+    margin:16px;
   }
 
   .strawberry-btn span{
     position:absolute;
     top:50%;
     left:50%;
-    transform:translate(-50%,-50%);
-    color:#fff;
+    transform:translate(-50%, -50%);
     font-size:20px;
-    font-weight:700;
-    text-shadow:0 2px 6px rgba(0,0,0,0.8);
+    font-weight:600;
+    color:#5b4b8a;
+    text-shadow:0 2px 6px rgba(255,255,255,0.9);
+    white-space:nowrap;
     pointer-events:none;
   }
 
+  /* ===== 뒤로 버튼 ===== */
   .back-btn{
     position:absolute;
     top:20px;
     left:14px;
     padding:8px 12px;
-    font-size:16px;
-    border-radius:10px;
+    border-radius:8px;
     border:none;
     background:rgba(255,255,255,0.9);
     cursor:pointer;
   }
 
-  .letter-box{
-    background:rgba(230,220,255,0.6);
-    padding:22px 26px;
-    border-radius:18px;
-    font-size:24px;
+  /* ===== 편지 문구 ===== */
+  .letter-text{
+    margin-bottom:20px;
+    background:rgba(255,255,255,0.75);
+    padding:18px 22px;
+    border-radius:16px;
+    font-size:22px;
     font-weight:600;
-    color:#4b3b6b;
+    color:#5b4b8a;
     text-align:center;
   }
 
+  /* ===== 오늘의 문구 ===== */
   .quote-box{
     max-width:86%;
-    background:rgba(255,255,255,0.78);
-    color:#222;
-    padding:22px;
-    border-radius:16px;
+    background:rgba(255,255,255,0.75);
+    color:#000;
+    padding:18px;
+    border-radius:14px;
     font-size:18px;
-    line-height:1.7;
+    line-height:1.6;
     text-align:center;
-    box-shadow:0 8px 22px rgba(0,0,0,0.35);
   }
 </style>
 </head>
 
 <body>
 
-<!-- 🔊 버튼 클릭 소리 (아주 짧은 딸깍음) -->
-<audio id="clickSound" preload="auto">
-  <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=" type="audio/wav">
-</audio>
-
-<!-- 1️⃣ 비밀번호 -->
+<!-- 1️⃣ 비밀번호 화면 -->
 <div id="screen1" class="screen"
 style="background-image:url('https://raw.githubusercontent.com/a2787203-png/bt1/main/IMG_2277.jpeg')">
-  <input id="pw" type="password" placeholder="비밀번호">
-  <button class="btn" onclick="checkPassword()">입장하기</button>
+
+  <div class="title-wrap">
+    <div class="deco-left">🎉🎊</div>
+    <div class="deco-right">🎊🎉</div>
+    <div class="title">12.19 서연이 생일축하 사이트!</div>
+  </div>
+
+  <input id="pw" type="password" placeholder="비밀번호" />
+  <button class="enter-btn" onclick="checkPassword()">입장하기</button>
 </div>
 
-<!-- 2️⃣ 메인 -->
+<!-- 2️⃣ 메인 화면 -->
 <div id="screen2" class="screen"
 style="background-image:url('https://raw.githubusercontent.com/a2787203-png/Pts/main/8C44893C-621C-4945-A48E-CA12FF31D199.jpeg')">
 
   <button class="strawberry-btn" onclick="goToLetter()">
-    <img src="https://raw.githubusercontent.com/a2787203-png/3-/main/IMG_2285.png">
     <span>편지</span>
   </button>
 
   <button class="strawberry-btn" onclick="goToQuote()">
-    <img src="https://raw.githubusercontent.com/a2787203-png/3-/main/IMG_2285.png">
     <span>오늘의 문구</span>
   </button>
 </div>
 
-<!-- 3️⃣ 편지 -->
+<!-- 3️⃣ 편지 화면 -->
 <div id="screen3" class="screen"
 style="background-image:url('https://raw.githubusercontent.com/a2787203-png/3-/main/IMG_1296.jpeg')">
+
   <button class="back-btn" onclick="backToMain()">◀ 뒤로</button>
 
-  <div class="letter-box">
+  <div class="letter-text">
     사랑하는 서연이의 생일을 축하합니다🎇🎊🎉
   </div>
 
-  <audio id="voice" preload="auto">
+  <audio id="voice">
     <source src="https://raw.githubusercontent.com/a2787203-png/vc3/main/Vc3%203.mp3" type="audio/mpeg">
   </audio>
 </div>
@@ -161,6 +199,7 @@ style="background-image:url('https://raw.githubusercontent.com/a2787203-png/3-/m
 <!-- 4️⃣ 오늘의 문구 -->
 <div id="screen4" class="screen"
 style="background-image:url('https://raw.githubusercontent.com/a2787203-png/3-/main/25452551-04C0-4CB9-B9D8-2084A34546CE.jpeg')">
+
   <button class="back-btn" onclick="backToMain()">◀ 뒤로</button>
 
   <div class="quote-box">
@@ -176,30 +215,27 @@ style="background-image:url('https://raw.githubusercontent.com/a2787203-png/3-/m
 </div>
 
 <script>
-  const clickSound = document.getElementById('clickSound');
-
-  function clickFx(){
-    clickSound.currentTime = 0;
-    clickSound.play().catch(()=>{});
-  }
-
   function show(id){
-    document.querySelectorAll('.screen')
-      .forEach(s => s.style.display='none');
-    document.getElementById(id).style.display='flex';
+    document.querySelectorAll('.screen').forEach(s=>{
+      s.classList.remove('show');
+      s.style.display='none';
+    });
+    const el=document.getElementById(id);
+    el.style.display='flex';
+    requestAnimationFrame(()=>el.classList.add('show'));
   }
 
   show('screen1');
 
   function checkPassword(){
-    clickFx();
     if(document.getElementById('pw').value==='0307'){
       show('screen2');
-    } else alert('비밀번호가 틀렸습니다.');
+    }else{
+      alert('비밀번호가 틀렸습니다.');
+    }
   }
 
   function goToLetter(){
-    clickFx();
     show('screen3');
     const a=document.getElementById('voice');
     a.currentTime=0;
@@ -207,14 +243,12 @@ style="background-image:url('https://raw.githubusercontent.com/a2787203-png/3-/m
   }
 
   function goToQuote(){
-    clickFx();
     show('screen4');
   }
 
   function backToMain(){
-    clickFx();
     const a=document.getElementById('voice');
-    a.pause(); a.currentTime=0;
+    if(a){ a.pause(); a.currentTime=0; }
     show('screen2');
   }
 </script>
