@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Secret App</title>
+
+<style>
+  html,body{
+    margin:0; padding:0;
+    width:100%; height:100%;
+    font-family:-apple-system, BlinkMacSystemFont,
+      "Apple SD Gothic Neo","Nanum Gothic",sans-serif;
+    background:#000;
+  }
+
+  .screen{
+    display:none;
+    position:fixed;
+    inset:0;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+  }
+
+  input[type="password"]{
+    padding:12px 14px;
+    font-size:18px;
+    border-radius:12px;
+    border:none;
+    width:72%;
+    max-width:360px;
+    text-align:center;
+    background:rgba(255,255,255,0.9);
+  }
+
+  .btn{
+    margin-top:14px;
+    padding:12px 22px;
+    font-size:18px;
+    border-radius:12px;
+    border:none;
+    cursor:pointer;
+    background:rgba(255,255,255,0.9);
+  }
+
+  /* 🍓 딸기 버튼 */
+  .strawberry-btn{
+    position:relative;
+    background:none;
+    border:none;
+    margin:18px;
+    cursor:pointer;
+    transition: transform 0.12s ease;
+  }
+
+  .strawberry-btn:active{
+    transform: scale(0.92);
+  }
+
+  .strawberry-btn img{
+    width:160px;
+    display:block;
+  }
+
+  .strawberry-btn span{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    color:#fff;
+    font-size:20px;
+    font-weight:700;
+    text-shadow:0 2px 6px rgba(0,0,0,0.8);
+    pointer-events:none;
+  }
+
+  .back-btn{
+    position:absolute;
+    top:20px;
+    left:14px;
+    padding:8px 12px;
+    font-size:16px;
+    border-radius:10px;
+    border:none;
+    background:rgba(255,255,255,0.9);
+    cursor:pointer;
+  }
+
+  .letter-box{
+    background:rgba(230,220,255,0.6);
+    padding:22px 26px;
+    border-radius:18px;
+    font-size:24px;
+    font-weight:600;
+    color:#4b3b6b;
+    text-align:center;
+  }
+
+  .quote-box{
+    max-width:86%;
+    background:rgba(255,255,255,0.78);
+    color:#222;
+    padding:22px;
+    border-radius:16px;
+    font-size:18px;
+    line-height:1.7;
+    text-align:center;
+    box-shadow:0 8px 22px rgba(0,0,0,0.35);
+  }
+</style>
+</head>
+
+<body>
+
+<!-- 🔊 버튼 클릭 소리 (아주 짧은 딸깍음) -->
+<audio id="clickSound" preload="auto">
+  <source src="data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=" type="audio/wav">
+</audio>
+
+<!-- 1️⃣ 비밀번호 -->
+<div id="screen1" class="screen"
+style="background-image:url('https://raw.githubusercontent.com/a2787203-png/bt1/main/IMG_2277.jpeg')">
+  <input id="pw" type="password" placeholder="비밀번호">
+  <button class="btn" onclick="checkPassword()">입장하기</button>
+</div>
+
+<!-- 2️⃣ 메인 -->
+<div id="screen2" class="screen"
+style="background-image:url('https://raw.githubusercontent.com/a2787203-png/Pts/main/8C44893C-621C-4945-A48E-CA12FF31D199.jpeg')">
+
+  <button class="strawberry-btn" onclick="goToLetter()">
+    <img src="https://raw.githubusercontent.com/a2787203-png/3-/main/IMG_2285.png">
+    <span>편지</span>
+  </button>
+
+  <button class="strawberry-btn" onclick="goToQuote()">
+    <img src="https://raw.githubusercontent.com/a2787203-png/3-/main/IMG_2285.png">
+    <span>오늘의 문구</span>
+  </button>
+</div>
+
+<!-- 3️⃣ 편지 -->
+<div id="screen3" class="screen"
+style="background-image:url('https://raw.githubusercontent.com/a2787203-png/3-/main/IMG_1296.jpeg')">
+  <button class="back-btn" onclick="backToMain()">◀ 뒤로</button>
+
+  <div class="letter-box">
+    사랑하는 서연이의 생일을 축하합니다🎇🎊🎉
+  </div>
+
+  <audio id="voice" preload="auto">
+    <source src="https://raw.githubusercontent.com/a2787203-png/vc3/main/Vc3%203.mp3" type="audio/mpeg">
+  </audio>
+</div>
+
+<!-- 4️⃣ 오늘의 문구 -->
+<div id="screen4" class="screen"
+style="background-image:url('https://raw.githubusercontent.com/a2787203-png/3-/main/25452551-04C0-4CB9-B9D8-2084A34546CE.jpeg')">
+  <button class="back-btn" onclick="backToMain()">◀ 뒤로</button>
+
+  <div class="quote-box">
+    인생이 추울 때 너를 만나<br>
+    나를 꽃으로 대해 준 네가 고맙다<br><br>
+    많이 밟힌 여정<br>
+    한 번도 주목받지 못한 시선<br>
+    너를 만남으로 나를 새롭게 만난다<br><br>
+    인생이 추울 때 너를 만나<br>
+    나를 꽃으로 대해준 네가 고맙다<br><br>
+    &lt;만남 – 하금주&gt;
+  </div>
+</div>
+
+<script>
+  const clickSound = document.getElementById('clickSound');
+
+  function clickFx(){
+    clickSound.currentTime = 0;
+    clickSound.play().catch(()=>{});
+  }
+
+  function show(id){
+    document.querySelectorAll('.screen')
+      .forEach(s => s.style.display='none');
+    document.getElementById(id).style.display='flex';
+  }
+
+  show('screen1');
+
+  function checkPassword(){
+    clickFx();
+    if(document.getElementById('pw').value==='0307'){
+      show('screen2');
+    } else alert('비밀번호가 틀렸습니다.');
+  }
+
+  function goToLetter(){
+    clickFx();
+    show('screen3');
+    const a=document.getElementById('voice');
+    a.currentTime=0;
+    a.play().catch(()=>{});
+  }
+
+  function goToQuote(){
+    clickFx();
+    show('screen4');
+  }
+
+  function backToMain(){
+    clickFx();
+    const a=document.getElementById('voice');
+    a.pause(); a.currentTime=0;
+    show('screen2');
+  }
+</script>
+
+</body>
+</html>
